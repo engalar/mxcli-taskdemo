@@ -1,0 +1,5 @@
+ALTER PAGE TaskMgr.Task_NewEdit {
+  REPLACE cbStatus WITH {
+    radiobuttons rbStatus (label: 'Status', attribute: Status)
+  }
+}

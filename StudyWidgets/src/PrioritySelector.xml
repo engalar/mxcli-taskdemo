@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="com.mendix.widget.custom.PrioritySelector.PrioritySelector" pluginWidget="true" offlineCapable="false"
+        xmlns="http://www.mendix.com/widget/1.0/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../../../../node_modules/mendix/custom_widget.xsd">
+  <name>Priority Selector</name>
+  <description></description>
+  <properties>
+    <propertyGroup caption="General">
+      <property key="priority" type="attribute" required="true">
+        <caption>priority</caption>
+        <description/>
+        <attributeTypes><attributeType name="String"/><attributeType name="Enum"/></attributeTypes>
+      </property>
+      <property key="editable" type="boolean" required="true" defaultValue="false">
+        <caption>editable</caption>
+        <description/>
+      </property>
+    </propertyGroup>
+  </properties>
+</widget>

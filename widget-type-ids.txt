@@ -1,0 +1,37 @@
+StudyWidgets — 自定义 pluggable widget type IDs
+============================================================
+
+构建产物：StudyWidgets/StudyWidgets.mpk (8.6 KB, 2 widgets)
+已安装到：TaskDemo/widgets/StudyWidgets.mpk
+
+------------------------------------------------------------
+Widget Type IDs（页面引用时使用）
+------------------------------------------------------------
+
+1) PrioritySelector
+   type id : com.mendix.widget.custom.PrioritySelector.PrioritySelector
+   属性     : priority  (attribute: String | Enum)
+             editable  (boolean)
+
+2) ProgressRing
+   type id : com.mendix.widget.custom.ProgressRing.ProgressRing
+   属性     : progress  (attribute: Integer)
+             size      (string: small | medium | large)
+             showLabel (boolean)
+
+------------------------------------------------------------
+说明
+------------------------------------------------------------
+- SHOW WIDGETS 仅列出页面中已实例化的 widget；这两个自定义 widget
+  尚未在任何页面被引用，因此不在 SHOW WIDGETS 输出中（属正常）。
+- type id 取自各 widget XML 的 <widget id="..."> 属性，并已在
+  StudyWidgets.mpk 内验证（com/mendix/widget/custom/.../*.js 路径一致）。
+- 构建注意：widget build 必须在包目录内运行（cd StudyWidgets &&
+  mxcli-daemon widget build），使用 --dir 会导致 esbuild 入口路径
+  重复（StudyWidgets/StudyWidgets/src/...）而构建失败。
+
+------------------------------------------------------------
+SHOW WIDGETS 项目统计（运行于 TaskDemo.mpr）
+------------------------------------------------------------
+Modules: 10 | Entities: 58 | Pages: 16 | Widgets: 166 (页面实例)
+TaskMgr 模块（T7 已建）：Task 实体 + ENUM_Priority + ENUM_Status

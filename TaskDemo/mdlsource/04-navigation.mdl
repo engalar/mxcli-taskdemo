@@ -1,0 +1,6 @@
+create or replace navigation Responsive
+  home page TaskMgr.Task_Overview
+  home page TaskMgr.Task_Overview for "User"
+  menu (
+    menu item '任务管理' page TaskMgr.Task_Overview;
+  );

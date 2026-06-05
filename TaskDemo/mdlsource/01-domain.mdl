@@ -1,0 +1,21 @@
+CREATE MODULE "TaskMgr";
+
+CREATE ENUMERATION TaskMgr."ENUM_Priority" (
+  "Urgent" CAPTION 'Urgent',
+  "High"   CAPTION 'High',
+  "Medium" CAPTION 'Medium',
+  "Low"    CAPTION 'Low'
+);
+
+CREATE ENUMERATION TaskMgr."ENUM_Status" (
+  "Todo"       CAPTION 'Todo',
+  "InProgress" CAPTION 'In Progress',
+  "Done"       CAPTION 'Done'
+);
+
+CREATE PERSISTENT ENTITY TaskMgr."Task" (
+  "Title":    String(200) NOT NULL ERROR 'Title is required',
+  "Priority": Enumeration(TaskMgr.ENUM_Priority),
+  "Progress": Integer DEFAULT 0,
+  "Status":   Enumeration(TaskMgr.ENUM_Status) DEFAULT TaskMgr.ENUM_Status.Todo
+);

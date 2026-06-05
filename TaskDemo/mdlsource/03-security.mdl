@@ -1,0 +1,8 @@
+ALTER USER ROLE "User" ADD MODULE ROLES (TaskMgr."User");
+
+GRANT TaskMgr."User" ON TaskMgr."Task" (CREATE, DELETE, READ *, WRITE *);
+
+GRANT VIEW ON PAGE TaskMgr."Task_Overview" TO TaskMgr."User";
+GRANT VIEW ON PAGE TaskMgr."Task_NewEdit" TO TaskMgr."User";
+
+CREATE DEMO USER 'demo@test.com' PASSWORD 'Demo1234!' ("User");

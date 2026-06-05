@@ -1,0 +1,55 @@
+create page TaskMgr.Task_NewEdit (
+  params: { $Task: TaskMgr.Task },
+  title: 'Edit Task',
+  layout: Atlas_Core.PopupLayout,
+  folder: 'Tasks'
+) {
+  dataview dvTask (datasource: $Task) {
+    textbox txtTitle (label: 'Title', attribute: Title)
+    combobox cbStatus (label: 'Status', attribute: Status)
+    PLUGGABLEWIDGET 'com.mendix.widget.custom.PrioritySelector.PrioritySelector' wPriority (priority: Priority, editable: true)
+    textbox txtProgress (label: 'Progress', attribute: Progress)
+    PLUGGABLEWIDGET 'com.mendix.widget.custom.ProgressRing.ProgressRing' wProgressRing (progress: Progress, size: 'large', showLabel: true)
+    footer footer1 {
+      actionbutton btnSave   (caption: 'Save',   action: save_changes close_page, buttonstyle: primary)
+      actionbutton btnCancel (caption: 'Cancel', action: cancel_changes close_page)
+    }
+  }
+}
+
+create page TaskMgr.Task_Overview (
+  title: 'Tasks',
+  layout: Atlas_Core.Atlas_Default,
+  url: 'tasks',
+  folder: 'Tasks'
+) {
+  datagrid dgTasks (
+    datasource: database from TaskMgr.Task sort by Title asc,
+    PageSize: 25,
+    PagingPosition: both
+  ) {
+    controlbar cb1 {
+      actionbutton btnNew (
+        caption: 'New Task',
+        action: create_object TaskMgr.Task then show_page TaskMgr.Task_NewEdit,
+        buttonstyle: primary
+      )
+    }
+    column colTitle (attribute: Title, caption: 'Title')
+    column colPriority (caption: 'Priority', ShowContentAs: customContent) {
+      PLUGGABLEWIDGET 'com.mendix.widget.custom.PrioritySelector.PrioritySelector' wColPriority (priority: Priority, editable: false)
+    }
+    column colProgress (caption: 'Progress', ShowContentAs: customContent) {
+      PLUGGABLEWIDGET 'com.mendix.widget.custom.ProgressRing.ProgressRing' wColProgress (progress: Progress, size: 'small', showLabel: true)
+    }
+    column colStatus (attribute: Status, caption: 'Status')
+    column colActions (caption: 'Actions', ShowContentAs: customContent) {
+      actionbutton btnEdit (
+        caption: 'Edit',
+        action: show_page TaskMgr.Task_NewEdit (Task: $currentObject),
+        buttonstyle: default
+      )
+      actionbutton btnDelete (caption: 'Delete', action: delete_object, buttonstyle: danger)
+    }
+  }
+}
